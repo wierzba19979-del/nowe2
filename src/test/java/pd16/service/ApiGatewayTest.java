@@ -1,12 +1,8 @@
-package pd16;
+package pd16.service;
 
 import lombok.SneakyThrows;
 import org.junit.jupiter.api.Test;
 import pd16.model.*;
-import pd16.service.ApiGateway;
-import pd16.service.CountryGateway;
-import pd16.service.JsonPlaceholderGateway;
-import pd16.service.WeatherGateway;
 
 import java.io.IOException;
 import java.util.List;

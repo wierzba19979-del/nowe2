@@ -1,7 +1,6 @@
-package pd16;
+package pd16.exception;
 
 import org.junit.jupiter.api.Test;
-import pd16.exception.ApiException;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 

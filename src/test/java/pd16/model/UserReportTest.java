@@ -1,7 +1,6 @@
-package pd16;
+package pd16.model;
 
 import org.junit.jupiter.api.Test;
-import pd16.model.UserReport;
 
 import java.util.List;
 

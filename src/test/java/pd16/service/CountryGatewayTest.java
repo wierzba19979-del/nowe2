@@ -1,10 +1,9 @@
-package pd16;
+package pd16.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.SneakyThrows;
 import org.junit.jupiter.api.Test;
 import pd16.model.Country;
-import pd16.service.CountryGateway;
 
 import java.io.IOException;
 import java.net.http.HttpClient;

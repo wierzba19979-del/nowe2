@@ -1,10 +1,9 @@
-package pd16;
+package pd16.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.SneakyThrows;
 import org.junit.jupiter.api.Test;
 import pd16.model.User;
-import pd16.service.JsonPlaceholderGateway;
 
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;

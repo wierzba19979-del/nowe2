@@ -1,7 +1,6 @@
-package pd16;
+package pd16.service;
 
 import org.junit.jupiter.api.Test;
-import pd16.service.AbstractApiGateway;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
