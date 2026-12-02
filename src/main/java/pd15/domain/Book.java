@@ -15,7 +15,7 @@ public class Book {
     private int availableCopies;
 
     public void borrow() {
-        if (availableCopies == 0) {
+        if (availableCopies <= 0) {
             throw new BookNotAvailableException(title);
         }
         availableCopies--;

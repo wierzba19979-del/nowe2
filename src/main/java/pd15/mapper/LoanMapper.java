@@ -1,10 +1,13 @@
 package pd15.mapper;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 import pd15.domain.Loan;
 import pd15.dto.LoanDto;
 
-public class LoanMapper {
-    public LoanDto toDto(Loan loan) {
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
+public final class LoanMapper {
+    public static LoanDto toDto(Loan loan) {
         return new LoanDto(
                 loan.getId(),
                 loan.getBook().getId(),

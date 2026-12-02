@@ -13,25 +13,24 @@ import java.util.List;
 @AllArgsConstructor
 public class MemberServiceImpl implements MemberService {
     private final MemberRepository memberRepository;
-    private final MemberMapper memberMapper;
 
     @Override
     public MemberDto registerMember(Member member) {
         Member saveMember = memberRepository.save(member);
-        return memberMapper.toDto(saveMember);
+        return MemberMapper.toDto(saveMember);
     }
 
     @Override
     public MemberDto findById(Long id) {
         return memberRepository.findById(id)
-                .map(memberMapper::toDto)
+                .map(MemberMapper::toDto)
                 .orElseThrow(() -> new MemberNotFoundException(id));
     }
 
     @Override
     public List<MemberDto> findAll() {
         return memberRepository.findAll().stream()
-                .map(memberMapper::toDto)
+                .map(MemberMapper::toDto)
                 .toList();
     }
 }

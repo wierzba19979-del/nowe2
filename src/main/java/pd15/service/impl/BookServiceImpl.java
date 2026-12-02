@@ -14,18 +14,17 @@ import java.util.Locale;
 @AllArgsConstructor
 public class BookServiceImpl implements BookService {
     private final BookRepository bookRepository;
-    private final BookMapper bookMapper;
 
     @Override
     public BookDto addBook(Book book) {
         Book saveBook = bookRepository.save(book);
-        return bookMapper.toDto(saveBook);
+        return BookMapper.toDto(saveBook);
     }
 
     @Override
     public BookDto findByIsbn(String isbn) {
         return bookRepository.findByIsbn(isbn)
-                .map(bookMapper::toDto)
+                .map(BookMapper::toDto)
                 .orElseThrow(() -> new BookNotFoundException(isbn));
     }
 
@@ -33,7 +32,7 @@ public class BookServiceImpl implements BookService {
     public List<BookDto> findAvailable() {
         return bookRepository.findAll().stream()
                 .filter(book -> book.getAvailableCopies() > 0)
-                .map(bookMapper::toDto)
+                .map(BookMapper::toDto)
                 .toList();
     }
 
@@ -44,11 +43,10 @@ public class BookServiceImpl implements BookService {
         }
         String lowerCaseQuery = query.toLowerCase(Locale.ROOT);
         return bookRepository.findAll().stream().filter(book ->
-                        (book.getTitle() != null && book.getTitle().toLowerCase().contains(lowerCaseQuery)) ||
-                                (book.getAuthor() != null && book.getAuthor().toLowerCase().contains(lowerCaseQuery)) ||
-                                (book.getIsbn() != null && book.getIsbn().toLowerCase().contains(lowerCaseQuery)))
-                .map(bookMapper::toDto)
+                        (book.getTitle() != null && book.getTitle().toLowerCase(Locale.ROOT).contains(lowerCaseQuery)) ||
+                                (book.getAuthor() != null && book.getAuthor().toLowerCase(Locale.ROOT).contains(lowerCaseQuery)) ||
+                                (book.getIsbn() != null && book.getIsbn().toLowerCase(Locale.ROOT).contains(lowerCaseQuery)))
+                .map(BookMapper::toDto)
                 .toList();
-
     }
 }

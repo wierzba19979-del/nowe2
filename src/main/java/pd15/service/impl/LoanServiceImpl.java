@@ -26,7 +26,6 @@ public class LoanServiceImpl implements LoanService {
     private final LoanRepository loanRepository;
     private final BookRepository bookRepository;
     private final MemberRepository memberRepository;
-    private final LoanMapper loanMapper;
 
     @Override
     public LoanDto borrowBook(CreateLoanCommand command) {
@@ -45,7 +44,7 @@ public class LoanServiceImpl implements LoanService {
         Loan loan = Loan.of(loanId, book, member, borrowedAt, dueDate, null, LoanStatus.ACTIVE);
         member.addLoan(loan);
         Loan savedLoan = loanRepository.save(loan);
-        return loanMapper.toDto(savedLoan);
+        return LoanMapper.toDto(savedLoan);
     }
 
     @Override
@@ -55,7 +54,7 @@ public class LoanServiceImpl implements LoanService {
         loan.complete();
         bookRepository.save(loan.getBook());
         Loan savedLoan = loanRepository.save(loan);
-        return loanMapper.toDto(savedLoan);
+        return LoanMapper.toDto(savedLoan);
     }
 
     @Override
@@ -64,7 +63,7 @@ public class LoanServiceImpl implements LoanService {
                 .orElseThrow(() -> new MemberNotFoundException(memberId));
         return loanRepository.findByMemberId(memberId).stream()
                 .filter(loan -> loan.getReturnedAt() == null)
-                .map(loanMapper::toDto)
+                .map(LoanMapper::toDto)
                 .toList();
     }
 
@@ -72,7 +71,7 @@ public class LoanServiceImpl implements LoanService {
     public List<LoanDto> getOverdueLoans() {
         return loanRepository.findAll().stream()
                 .filter(Loan::isOverdue)
-                .map(loanMapper::toDto)
+                .map(LoanMapper::toDto)
                 .toList();
     }
 }
