@@ -77,7 +77,7 @@ class LoanServiceIT {
     }
 
     @Test
-    void shouldNotBorrowUnavailableBook() {
+    void shouldFailToBorrowUnavailableBook() {
         Book unavailableBook = Book.of(
                 2L,
                 "9788373271898",
@@ -96,7 +96,7 @@ class LoanServiceIT {
     }
 
     @Test
-    void shouldNotAllowBorrowingWhenLoanLimitIsReached() {
+    void shouldFailToBorrowingWhenLoanLimitIsReached() {
         for (long i = 1; i <= 3; i++) {
             Book borrowedBook = Book.of(
                     i + 10,

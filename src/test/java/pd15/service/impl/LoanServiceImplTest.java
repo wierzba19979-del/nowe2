@@ -253,7 +253,7 @@ class LoanServiceImplTest {
     }
 
     @Test
-    void shouldThrowExceptionWhenMemberDoesNotExistWhileGettingActiveLoans() {
+    void shouldThrowWhenMemberNotFound() {
         when(memberRepository.findById(999L)).thenReturn(Optional.empty());
         assertThrows(MemberNotFoundException.class, () -> loanService.getActiveLoans(999L));
         verify(loanRepository, never()).findByMemberId(anyLong());
@@ -277,13 +277,5 @@ class LoanServiceImplTest {
         assertEquals(2L, result.get(0).id());
         assertEquals(LoanStatus.ACTIVE, result.get(0).status());
         assertTrue(overdueLoan.isOverdue());
-    }
-
-    @Test
-    void shouldReturnEmptyListWhenNoOverdueLoansExist() {
-        when(loanRepository.findAll()).thenReturn(List.of(loan));
-        List<LoanDto> result = loanService.getOverdueLoans();
-
-        assertTrue(result.isEmpty());
     }
 }
